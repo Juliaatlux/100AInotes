@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finding the Path, Be the Best of You</title>
+    <style>
+      :root {
+        --color-bg: #f5fbff;
+        --color-bg-alt: #f3f8f4;
+        --color-primary: #5fa8d3;
+        --color-primary-soft: #a8d5f2;
+        --color-accent: #7bbf72;
+        --color-text: #22313f;
+        --color-muted: #6c7a89;
+        --color-footer-bg: #264653;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        color: var(--color-text);
+        background: linear-gradient(
+          180deg,
+          #e6f4ff 0%,
+          var(--color-bg) 40%,
+          #eef7f1 100%
+        );
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: rgba(245, 251, 255, 0.9);
+        border-bottom: 1px solid rgba(95, 168, 211, 0.15);
+      }
+
+      .nav {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        color: var(--color-muted);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.2rem;
+        font-size: 0.9rem;
+      }
+
+      .nav-links a {
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.2rem;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--color-accent),
+          var(--color-primary)
+        );
+        transition: width 0.2s ease;
+        border-radius: 999px;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 3.5rem;
+      }
+
+      section {
+        margin-bottom: 4rem;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .hero-copy-eyebrow {
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+        margin-bottom: 0.5rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 4vw, 3.1rem);
+        margin: 0 0 1rem;
+        line-height: 1.1;
+      }
+
+      .hero h1 span {
+        background: linear-gradient(
+          135deg,
+          var(--color-primary),
+          var(--color-accent)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        margin: 0 0 1.1rem;
+        color: var(--color-muted);
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1.4rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease,
+          background 0.12s ease, color 0.12s ease;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--color-primary),
+          var(--color-accent)
+        );
+        color: #ffffff;
+        box-shadow: 0 12px 30px rgba(95, 168, 211, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 34px rgba(95, 168, 211, 0.45);
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--color-text);
+        border: 1px solid rgba(95, 168, 211, 0.3);
+      }
+
+      .btn-ghost:hover {
+        background: #ffffff;
+      }
+
+      .hero-badge {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 1.5rem;
+        padding: 0.75rem 1rem;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+        display: inline-flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .hero-badge-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+      }
+
+      .hero-badge-main {
+        font-size: 0.95rem;
+        color: var(--color-text);
+      }
+
+      .hero-badge-pill {
+        align-self: flex-start;
+        font-size: 0.75rem;
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+        background: #edf7ff;
+        color: var(--color-primary);
+      }
+
+      .section-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+        margin-bottom: 0.3rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+        margin: 0 0 0.6rem;
+      }
+
+      .section-intro {
+        color: var(--color-muted);
+        max-width: 640px;
+        margin-bottom: 1.6rem;
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+        gap: 2.5rem;
+        align-items: flex-start;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 1.4rem;
+        padding: 1.6rem 1.5rem;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+      }
+
+      .card + .card {
+        margin-top: 1.2rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.18rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        background: #e6f4ff;
+        color: var(--color-primary);
+        margin-bottom: 0.6rem;
+      }
+
+      .muted {
+        color: var(--color-muted);
+      }
+
+      .list {
+        padding-left: 1.1rem;
+        margin: 0.6rem 0 0;
+        color: var(--color-muted);
+      }
+
+      .list li {
+        margin-bottom: 0.25rem;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      .columns-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.22rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        background: rgba(123, 191, 114, 0.1);
+        color: var(--color-accent);
+        margin-right: 0.3rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .contact-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+        gap: 2rem;
+      }
+
+      .field {
+        margin-bottom: 0.9rem;
+      }
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        margin-bottom: 0.3rem;
+        color: var(--color-muted);
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 0.6rem 0.8rem;
+        border-radius: 0.7rem;
+        border: 1px solid rgba(95, 168, 211, 0.4);
+        font-size: 0.9rem;
+        font-family: inherit;
+        resize: vertical;
+        min-height: 42px;
+        background: rgba(255, 255, 255, 0.95);
+      }
+
+      textarea {
+        min-height: 120px;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 1px rgba(95, 168, 211, 0.25);
+      }
+
+      footer {
+        background: var(--color-footer-bg);
+        color: #f4f8fb;
+        padding: 2rem 1.5rem 1.7rem;
+        margin-top: 2rem;
+      }
+
+      .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1.2rem;
+        align-items: center;
+      }
+
+      .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: #d1dde7;
+      }
+
+      .footer-note {
+        font-size: 0.8rem;
+        color: #c0cedb;
+      }
+
+      .footer-breath {
+        font-size: 0.9rem;
+        color: #e1edf6;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .two-column,
+        .contact-form {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        main {
+          padding-inline: 1.25rem;
+        }
+
+        .nav {
+          padding-inline: 1.25rem;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero-ctas {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        section {
+          margin-bottom: 3.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <div class="brand">Finding the Path</div>
+        <nav class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#book">Book</a>
+          <a href="#yoga">Yoga</a>
+          <a href="#coaching">Coaching</a>
+          <a href="#journal">Hiking Journal</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Home / Hero -->
+      <section id="home" class="hero">
+        <div>
+          <div class="hero-copy-eyebrow">Words · Yoga · Coaching</div>
+          <h1>
+            Coming Home<br />
+            <span>to Yourself</span>
+          </h1>
+          <p>
+            I create gentle spaces for healing, growth, and inner clarity
+            through my book, private yoga, and life coaching—rooted in nature,
+            presence, and compassion.
+          </p>
+          <p class="muted">
+            Whether we meet on the page, on the mat, or in conversation, my
+            intention is the same: to walk beside you as you return to a life
+            that feels quietly and deeply like your own.
+          </p>
+          <div class="hero-ctas">
+            <a href="#coaching" class="btn btn-primary">Work with Me</a>
+            <a href="#book" class="btn btn-ghost">Discover the Book</a>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-label">Gentle Guidance</div>
+          <div class="hero-badge-main">
+            Finding your path, one breath and one small, honest step at a time.
+          </div>
+          <div class="hero-badge-pill">Rooted in nature · By RDV</div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about">
+        <div class="section-label">About</div>
+        <h2 class="section-title">A slower, kinder way of being</h2>
+        <p class="section-intro">
+          I didn’t always live at this pace. For years, life looked “fine” from
+          the outside, but inside I felt restless and out of alignment. It
+          wasn’t until I began listening to my body, spending more time in
+          nature, and asking what truly mattered that everything began to shift.
+        </p>
+        <div class="two-column">
+          <div class="stack">
+            <p class="muted">
+              Through writing, yoga, and coaching, I’ve learned that healing
+              doesn’t have to be dramatic or loud. It can be subtle and deeply
+              personal—page by page, breath by breath, step by step. Today, I
+              weave these threads together to support others who feel the same
+              quiet nudge that there must be another way.
+            </p>
+            <p class="muted">
+              My work is for anyone longing for more ease, honesty, and inner
+              peace. If you’re seeking a slower, kinder way of living in the
+              world, you’re in the right place. Let’s walk this path together,
+              gently and at your own rhythm.
+            </p>
+          </div>
+          <div class="card">
+            <div class="pill">Values &amp; Mission</div>
+            <p class="muted">
+              I value honesty, compassion, and spaciousness. My mission is to
+              create spaces—on the page, in private yoga, and in coaching
+              sessions—where you can soften, reflect, and reconnect with what
+              truly matters to you.
+            </p>
+            <ul class="list">
+              <li>Honest, grounded conversations</li>
+              <li>Gentle, sustainable change</li>
+              <li>Nature as teacher and mirror</li>
+              <li>Respect for your pace and timing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Book -->
+      <section id="book">
+        <div class="section-label">Book</div>
+        <h2 class="section-title">Finding the Path, Be the Best of You</h2>
+        <p class="section-intro">
+          My writing is an invitation to pause, breathe, and reconnect with what
+          feels true. This book is for the part of you that longs for
+          gentleness, clarity, and a deeper sense of alignment with the life
+          you’re creating.
+        </p>
+        <div class="two-column">
+          <div class="card">
+            <div class="pill">A gentle guide</div>
+            <p class="muted">
+              In <strong>Finding the Path, Be the Best of You</strong>, I share
+              reflections, practices, and stories from my own journey of
+              realignment—moving from confusion and pressure into clarity,
+              self-trust, and quiet confidence. This book is for the moments
+              when you know something needs to change, but you’re not yet sure
+              how.
+            </p>
+            <p class="muted">
+              Through simple exercises, inner questions, and nature-inspired
+              imagery, I invite you to listen deeply to yourself, release what
+              no longer fits, and take small, loving steps toward a life that
+              feels right for you.
+            </p>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="pill">You will find</div>
+              <ul class="list">
+                <li>A kinder, more compassionate inner dialogue</li>
+                <li>Tools for navigating transitions and uncertainty</li>
+                <li>Encouragement to trust your unique pace and path</li>
+                <li>A sense that you are not walking this journey alone</li>
+              </ul>
+            </div>
+            <div class="hero-ctas">
+              <a href="#" class="btn btn-primary">Purchase / Learn More</a>
+              <a href="#contact" class="btn btn-ghost">Ask about the book</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Yoga -->
+      <section id="yoga">
+        <div class="section-label">Yoga</div>
+        <h2 class="section-title">Private yoga, at your own pace</h2>
+        <p class="section-intro">
+          For me, yoga is a way of coming home—to the body, to the breath, and
+          to the present moment. I offer one-to-one sessions that are gentle,
+          attentive, and tailored to you, so you can feel supported exactly
+          where you are.
+        </p>
+        <div class="two-column">
+          <div class="card">
+            <div class="pill">My approach</div>
+            <p class="muted">
+              In our private sessions, we move slowly and with intention. I
+              combine mindful movement, breathwork, and deep rest to help you
+              soften tension, calm your nervous system, and reconnect with your
+              inner landscape. You do not need to be “good” at yoga—your
+              willingness to show up as you are is more than enough.
+            </p>
+            <ul class="list">
+              <li>Gentle, grounding sequences</li>
+              <li>Space to listen to your body</li>
+              <li>Options to focus on relaxation, gentle strength, or balance</li>
+              <li>A calm pocket of peace in your week</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="pill">By appointment (RDV)</div>
+            <p class="muted">
+              I currently offer <strong>private yoga sessions by appointment
+              (RDV)</strong>. Each session is shaped around your needs and
+              intentions, whether you’re seeking grounding, softness, or a
+              gentle way to reconnect with yourself.
+            </p>
+            <p class="muted">
+              To schedule a session or ask any questions, reach out through the
+              contact form and mention “Private Yoga”. We’ll find a time that
+              feels good for both of us and create a practice that supports you.
+            </p>
+            <a href="#contact" class="btn btn-primary">Request a Private Yoga Session</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coaching -->
+      <section id="coaching">
+        <div class="section-label">Coaching</div>
+        <h2 class="section-title">Life coaching for quiet, real change</h2>
+        <p class="section-intro">
+          My coaching is a quiet, supportive space for you to explore where you
+          are, where you feel called to go, and what you need in order to bridge
+          that space with kindness. I’m here not to tell you who to be, but to
+          help you hear yourself more clearly.
+        </p>
+        <div class="two-column">
+          <div class="card">
+            <div class="pill">My coaching style</div>
+            <p class="muted">
+              We move gently but honestly. I use deep listening, reflective
+              questions, and simple practices inspired by nature, mindfulness,
+              and body awareness. Together, we explore what feels aligned for
+              you, what’s currently in the way, and how to move forward in a way
+              that honors your rhythm.
+            </p>
+            <ul class="list">
+              <li>Clarifying your values and desires</li>
+              <li>Setting gentle, realistic intentions</li>
+              <li>Creating nourishing rituals and practices</li>
+              <li>Building confidence in your own voice and choices</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="pill">10-session package · RDV</div>
+            <p class="muted">
+              I currently offer a <strong>package of 10 sessions by appointment
+              (RDV)</strong>. This container gives us time to build trust,
+              explore your inner landscape, and support real, sustainable shifts
+             —without rushing your process.
+            </p>
+            <p class="muted">
+              We begin with a free discovery call to feel if this space is right
+              for you. If it is, we’ll schedule your 10 sessions and agree on a
+              rhythm that truly supports you.
+            </p>
+            <div class="hero-ctas">
+              <a href="#contact" class="btn btn-primary">Book a Discovery Call</a>
+              <a href="#contact" class="btn btn-ghost"
+                >Learn about the 10-session package</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hiking Journal -->
+      <section id="journal">
+        <div class="section-label">Hiking Journal</div>
+        <h2 class="section-title">On the trail</h2>
+        <p class="section-intro">
+          Hiking is where I remember who I am. Out among the trees, mountains,
+          and open sky, life feels simpler and truer. This space is my hiking
+          journal—a collection of stories, reflections, and moments from the
+          trails that continue to shape me.
+        </p>
+        <div class="two-column">
+          <div class="stack">
+            <div class="card">
+              <div class="pill">Trail stories</div>
+              <p class="muted">
+                Here, I share glimpses from my time in nature: the quiet
+                mornings when the mist hangs low over the valley, the steady
+                rhythm of my footsteps on a rocky path, the way a single patch
+                of sunlight can feel like a blessing.
+              </p>
+              <p class="muted">
+                Each entry is a small invitation to look for beauty in your own
+                everyday landscapes, whether you’re on a mountaintop or simply
+                walking through your neighborhood.
+              </p>
+            </div>
+            <div>
+              <span class="tag">Reflection</span>
+              <span class="tag">Path</span>
+              <span class="tag">Resilience</span>
+              <span class="tag">Rest</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="pill">Photo journal (placeholder)</div>
+            <p class="muted">
+              This is a space you can fill with your own trail photos—sunlight
+              through leaves, winding paths, mountain silhouettes, quiet lakes.
+              Each image can hold a short caption or quote that captures what
+              the moment meant to you.
+            </p>
+            <p class="muted">
+              As you continue to hike and notice, you’ll be able to return here
+              and see your journey unfolding in small, beautiful ways.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Let’s connect</h2>
+        <p class="section-intro">
+          If something here has spoken to you—whether it’s my book, private
+          yoga sessions, or coaching—I would love to hear from you. You’re
+          welcome to reach out with questions, collaboration ideas, or simply to
+          share where you are on your path.
+        </p>
+        <div class="contact-form">
+          <div class="stack">
+            <p class="muted">
+              Please use the form to send me a message. I read every note with
+              care and do my best to respond within a few days. Your words are
+              held with respect and confidentiality.
+            </p>
+            <p class="muted">
+              When you write, you can let me know whether you’re interested in
+              the book, private yoga, coaching, or something else entirely. We
+              can take the next step gently, one conversation at a time.
+            </p>
+          </div>
+          <form>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="field">
+              <label for="interest">I’m interested in</label>
+              <select id="interest" name="interest">
+                <option value="">Select an option</option>
+                <option value="book">The book</option>
+                <option value="yoga">Private yoga session</option>
+                <option value="coaching">Coaching (10-session package)</option>
+                <option value="collaboration">Collaboration</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">How can I support you right now?</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Share anything you’d like me to know."
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <div class="footer-breath">
+            Take a deep breath. You’re exactly where you need to be.
+          </div>
+          <div class="footer-note">
+            Rooted in nature. Guided by inner wisdom.
+          </div>
+        </div>
+        <nav class="footer-nav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#book">Book</a>
+          <a href="#yoga">Yoga</a>
+          <a href="#coaching">Coaching</a>
+          <a href="#journal">Journal</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
